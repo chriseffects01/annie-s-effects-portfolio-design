@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 960">
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1">
+      <stop stop-color="#d9c6a9"/>
+      <stop offset="1" stop-color="#aa8766"/>
+    </linearGradient>
+    <linearGradient id="vase" x2="1" y2="1">
+      <stop stop-color="#f0e5d1"/>
+      <stop offset="1" stop-color="#bda68c"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h1200v960H0z"/>
+  <path fill="#755f4e" opacity=".2" d="M0 710c250-80 490-20 720-65s330-115 480-70v385H0z"/>
+  <ellipse cx="620" cy="790" rx="430" ry="62" fill="#604c3e" opacity=".25"/>
+  <path fill="url(#vase)" d="M363 755c15-96 52-147 111-184 23-49 14-148 6-192h176c-8 44-17 143 6 192 59 37 96 88 111 184 5 31-20 51-53 51H416c-33 0-58-20-53-51Z"/>
+  <path fill="#e9ddc9" d="M480 368h176v30H480z"/>
+  <path fill="#b99572" d="M807 742c9-57 32-89 68-111 15-30 9-91 4-118h105c-5 27-11 88 4 118 36 22 59 54 68 111 3 19-12 31-33 31H840c-21 0-36-12-33-31Z"/>
+  <path fill="#d5b894" d="M879 492h105v20H879z"/>
+  <path fill="#827457" d="M210 742c7-46 25-71 54-89 12-24 7-73 3-95h84c-4 22-9 71 3 95 29 18 47 43 54 89 2 15-10 25-27 25H237c-17 0-29-10-27-25Z"/>
+  <path fill="#c6b08c" d="M267 542h84v16h-84z"/>
+  <circle cx="850" cy="216" r="95" fill="#f3e7d2" opacity=".56"/>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 960">
+  <defs>
+    <linearGradient id="scene" x2="1" y2="1">
+      <stop stop-color="#292722"/>
+      <stop offset="1" stop-color="#625548"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#f3b77f" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#f3b77f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path fill="url(#scene)" d="M0 0h1200v960H0z"/>
+  <ellipse cx="830" cy="400" rx="430" ry="380" fill="url(#glow)"/>
+  <circle cx="790" cy="398" r="210" fill="#c75b3b"/>
+  <path fill="#e6d3b8" d="M0 735c206-63 390-103 568-94 153 8 324 75 632 35v284H0z"/>
+  <path fill="#b2a28a" d="m0 800 403-192 206 352H0z"/>
+  <path fill="#403b33" d="M152 0h111v650H152zM274 0h31v650h-31z"/>
+  <path fill="#efe6d9" opacity=".7" d="M315 99h10v190h-10zM343 99h10v116h-10zM371 99h10v160h-10z"/>
+  <path fill="#342e28" d="M822 678h245v42H822zM850 718h31v132h-31zM1008 718h31v132h-31z"/>
+  <path fill="#f0dfc8" opacity=".72" d="M96 846h324v9H96z"/>
+</svg>
