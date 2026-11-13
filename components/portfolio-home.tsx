@@ -53,8 +53,8 @@ export function PortfolioHome() {
             Good work starts with <em>curiosity.</em> I bring strategy, instinct
             and a little bit of magic to every story I tell.
           </p>
-          <Link className="text-link" href="/contact#contact-form">
-            More about me <ArrowUpRight size={15} />
+          <Link className="text-link" href="/about">
+            More about Annie <ArrowUpRight size={15} />
           </Link>
         </div>
       </section>
@@ -67,7 +67,7 @@ export function PortfolioHome() {
         <div className="project-grid">
           {workProjects.map((project, index) => (
             <Link
-              href="/contact#contact-form"
+              href={`/work/${project.slug}`}
               className={`project-card ${project.size}`}
               key={project.title}
             >
@@ -99,12 +99,16 @@ export function PortfolioHome() {
               A closer look at the stories, visuals, and ideas brought to life.
             </span>
           </span>
-          <ArrowRight
-            size={24}
-            strokeWidth={1.2}
+          <span
+            className="circle-link shrink-0 group-hover:text-[var(--paper)] group-hover:before:scale-100 group-focus-visible:text-[var(--paper)] group-focus-visible:before:scale-100"
             aria-hidden="true"
-            className="shrink-0 transition-transform duration-300 group-hover:translate-x-1.5 motion-reduce:transition-none"
-          />
+          >
+            <ArrowRight
+              size={20}
+              strokeWidth={1.2}
+              className="transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none"
+            />
+          </span>
         </Link>
       </section>
 
@@ -112,16 +116,29 @@ export function PortfolioHome() {
         <div className="section-label">( 03 — What I do )</div>
         <div className="services-list">
           {[
-            "Content direction",
-            "Social media",
-            "Video & editing",
-            "Creative partnerships",
+            { title: "Content direction", href: "/about" },
+            { title: "Social media", href: "/about" },
+            { title: "Video & editing", href: "/work" },
+            { title: "Creative partnerships", href: "/about" },
           ].map((service, index) => (
-            <div className="service-row" key={service}>
+            <Link
+              className="service-row group focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--ink)]"
+              href={service.href}
+              key={service.title}
+            >
               <span className="service-index">0{index + 1}</span>
-              <h2>{service}</h2>
-              <ArrowUpRight size={21} strokeWidth={1.2} />
-            </div>
+              <h2>{service.title}</h2>
+              <span
+                className="circle-link shrink-0 group-hover:text-[var(--paper)] group-hover:before:scale-100 group-focus-visible:text-[var(--paper)] group-focus-visible:before:scale-100"
+                aria-hidden="true"
+              >
+                <ArrowUpRight
+                  size={18}
+                  strokeWidth={1.2}
+                  className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
+                />
+              </span>
+            </Link>
           ))}
         </div>
       </section>

@@ -8,6 +8,8 @@ describe("App Router loading screens", () => {
     render(<Loading />);
 
     expect(screen.getByRole("status")).toHaveTextContent("Loading portfolio");
+    expect(screen.getByRole("status")).toHaveTextContent("ANNIE CREATES");
+    expect(screen.getByRole("status")).not.toHaveTextContent("ANNIE SOO");
     expect(screen.getByRole("status")).toHaveAttribute("aria-busy", "true");
     expect(
       screen.getByRole("status").querySelector(".motion-reduce\\:animate-none"),

@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { Play } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { workProjects } from "@/features/work/projects";
@@ -32,41 +33,46 @@ export function WorkPage() {
           <div className="grid grid-cols-1 gap-x-[3.2%] gap-y-14 md:grid-cols-12 md:gap-y-20">
             {workProjects.map((project, index) => (
               <article
-                className={`group ${project.size}`}
+                className={project.size}
                 key={project.title}
               >
-                <div className="relative aspect-[4/3] overflow-hidden bg-[var(--warm)] sm:aspect-[1.2/1]">
-                  <Image
-                    src={project.image}
-                    alt={project.imageAlt}
-                    fill
-                    sizes="(max-width: 700px) 90vw, (max-width: 1100px) 45vw, 55vw"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035] motion-reduce:transition-none"
-                  />
-                  <span className="absolute left-4 top-4 font-[family-name:var(--mono)] text-[10px] text-white">
-                    0{index + 1}
-                  </span>
-                  {project.format === "video" && (
-                    <span className="absolute bottom-4 right-4 inline-flex items-center gap-2 rounded-full border border-white/70 bg-black/15 px-3 py-2 text-[10px] text-white backdrop-blur-sm">
-                      <Play size={11} fill="currentColor" aria-hidden="true" />
-                      <span>VIDEO PREVIEW</span>
-                      <span className="sr-only">Not playable</span>
-                    </span>
-                  )}
-                </div>
-                <div className="border-b border-[var(--line)] py-4">
-                  <div className="mb-2 flex items-baseline justify-between gap-4">
-                    <h2 className="font-[family-name:var(--serif)] text-xl font-normal sm:text-2xl">
-                      {project.title}
-                    </h2>
-                    <span className="shrink-0 text-right text-[10px] text-[var(--muted)] sm:text-xs">
-                      {project.type}
+                <Link
+                  href={`/work/${project.slug}`}
+                  aria-label={`View ${project.title} project`}
+                  className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--ink)]"
+                >
+                  <div className="relative aspect-[4/3] overflow-hidden bg-[var(--warm)] sm:aspect-[1.2/1]">
+                    <Image
+                      src={project.image}
+                      alt={project.imageAlt}
+                      fill
+                      sizes="(max-width: 700px) 90vw, (max-width: 1100px) 45vw, 55vw"
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035] motion-reduce:transition-none"
+                    />
+                    <span className="absolute left-4 top-4 font-[family-name:var(--mono)] text-[10px] text-white">
+                      0{index + 1}
                     </span>
                   </div>
-                  <p className="m-0 max-w-xl text-sm leading-relaxed text-[var(--muted)]">
-                    {project.description}
-                  </p>
-                </div>
+                  <div className="border-b border-[var(--line)] py-4">
+                    <div className="mb-2 flex items-baseline justify-between gap-4">
+                      <h2 className="font-[family-name:var(--serif)] text-xl font-normal sm:text-2xl">
+                        {project.title}
+                      </h2>
+                      <span className="shrink-0 text-right text-[10px] text-[var(--muted)] sm:text-xs">
+                        {project.type}
+                      </span>
+                    </div>
+                    <p className="m-0 max-w-xl text-sm leading-relaxed text-[var(--muted)]">
+                      {project.description}
+                    </p>
+                    {project.format === "video" && (
+                      <span className="mt-4 inline-flex items-center gap-2 font-[family-name:var(--mono)] text-[10px] uppercase tracking-[0.08em] text-[var(--muted)]">
+                        Video preview
+                        <ArrowUpRight size={13} aria-hidden="true" />
+                      </span>
+                    )}
+                  </div>
+                </Link>
               </article>
             ))}
           </div>

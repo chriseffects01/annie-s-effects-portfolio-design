@@ -1,30 +1,20 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
-import Script from "next/script";
+import { StartupTransition } from "@/components/startup-transition";
 import { ThemeProvider } from "@/components/theme-provider";
+import { portfolioBrandName } from "@/features/work/branding";
+import { themeInitScript } from "@/lib/theme-init-script";
 import "./globals.css";
 import "@/styles/site-navigation.css";
 import "@/styles/portfolio-content.css";
 import "@/styles/portfolio-responsive.css";
-
-const themeInitScript = `(() => {
-  const root = document.documentElement;
-  let preference = 'system';
-  try {
-    const saved = localStorage.getItem('annie-theme');
-    if (saved === 'light' || saved === 'dark' || saved === 'system') preference = saved;
-  } catch {}
-  const isDark = preference === 'dark' || (preference === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-  root.classList.toggle('dark', isDark);
-  root.dataset.theme = isDark ? 'dark' : 'light';
-  root.dataset.themePreference = preference;
-  root.style.colorScheme = isDark ? 'dark' : 'light';
-})();`;
+import "@/styles/circular-link.css";
+import "@/styles/animated-links.css";
 
 export const metadata: Metadata = {
-  title: "Annie Soo — Creative Studio",
+  title: `${portfolioBrandName} — Creative Studio`,
   description:
-    "Annie Soo is an independent content creator, social media manager and video editor helping thoughtful brands find their voice.",
+    "Annie is a social media manager, content creator, video editor and videographer drawn to thoughtful visual storytelling.",
   generator: "v0.app",
 };
 
@@ -41,11 +31,17 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className="antialiased">
-        <Script id="theme-init" strategy="beforeInteractive">
-          {themeInitScript}
-        </Script>
-        <ThemeProvider>{children}</ThemeProvider>
+      <head>
+        {/* This tiny parser-blocking script prevents a default-canvas frame before hydration. */}
+        <script
+          dangerouslySetInnerHTML={{ __html: themeInitScript }}
+          id="theme-init"
+        />
+      </head>
+      <body className="antialiased" style={{ backgroundColor: "inherit" }}>
+        <ThemeProvider>
+          <StartupTransition>{children}</StartupTransition>
+        </ThemeProvider>
         {process.env.NODE_ENV === "production" && <Analytics />}
       </body>
     </html>

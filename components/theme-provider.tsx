@@ -16,6 +16,7 @@ export type ThemePreference = (typeof themePreferences)[number];
 
 type ThemeContextValue = {
   preference: ThemePreference;
+  isInitialized: boolean;
   setPreference: (preference: ThemePreference) => void;
 };
 
@@ -37,10 +38,13 @@ function applyTheme(preference: ThemePreference, systemPrefersDark: boolean) {
   root.dataset.theme = isDark ? "dark" : "light";
   root.dataset.themePreference = preference;
   root.style.colorScheme = isDark ? "dark" : "light";
+  root.style.backgroundColor = isDark ? "#24231f" : "#f3f0e9";
+  root.style.color = isDark ? "#eee9df" : "#292722";
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [preference, setPreferenceState] = useState<ThemePreference>("system");
+  const [isInitialized, setIsInitialized] = useState(false);
   const preferenceRef = useRef<ThemePreference>("system");
 
   useEffect(() => {
@@ -60,6 +64,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setPreferenceState(initialPreference);
     applyTheme(initialPreference, mediaQuery.matches);
+    setIsInitialized(true);
 
     const handleSystemChange = (event: MediaQueryListEvent) => {
       if (preferenceRef.current === "system")
@@ -86,8 +91,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({ preference, setPreference }),
-    [preference, setPreference],
+    () => ({ preference, isInitialized, setPreference }),
+    [preference, isInitialized, setPreference],
   );
 
   return (

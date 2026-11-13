@@ -39,10 +39,10 @@
 .contact-link:hover {
   opacity: 0.55;
 }
-.main-nav a[aria-current="page"] {
+.main-nav a {
   position: relative;
 }
-.main-nav a[aria-current="page"]::after {
+.main-nav a::after {
   position: absolute;
   right: 0;
   bottom: -7px;
@@ -50,6 +50,26 @@
   height: 1px;
   background: var(--ink);
   content: "";
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.3s ease;
+}
+.main-nav a[aria-current="page"]::after,
+.main-nav a:hover::after,
+.main-nav a:focus-visible::after {
+  transform: scaleX(1);
+}
+.main-nav a:hover::after,
+.main-nav a:focus-visible::after {
+  animation: nav-underline-draw 0.3s ease;
+}
+@keyframes nav-underline-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }
 .header-actions {
   display: flex;
@@ -157,6 +177,10 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .main-nav a::after {
+    animation: none;
+    transition: none;
+  }
   .theme-trigger,
   .theme-menu-option {
     transition: none;

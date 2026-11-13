@@ -3,19 +3,29 @@ import { describe, expect, it } from "vitest";
 import { SiteFooter } from "./site-footer";
 
 describe("SiteFooter on the contact page", () => {
+  it("keeps its existing default section number and supports page-specific sequences", () => {
+    const { rerender } = render(<SiteFooter />);
+
+    expect(screen.getByText("( 04 — Get in touch )")).toBeInTheDocument();
+
+    rerender(<SiteFooter sectionNumber={7} />);
+
+    expect(screen.getByText("( 07 — Get in touch )")).toBeInTheDocument();
+  });
+
   it("replaces the repeated contact call-to-action with useful navigation", () => {
     render(<SiteFooter contactPage />);
 
     expect(
       screen.getByRole("link", { name: "Back to selected work" }),
-    ).toHaveAttribute("href", "/#work");
+    ).toHaveAttribute("href", "/work");
     expect(screen.getByRole("link", { name: "Work" })).toHaveAttribute(
       "href",
-      "/#work",
+      "/work",
     );
     expect(screen.getByRole("link", { name: "About" })).toHaveAttribute(
       "href",
-      "/#about",
+      "/about",
     );
     expect(
       screen.queryByRole("link", { name: "Let’s talk" }),

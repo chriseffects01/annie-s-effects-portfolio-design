@@ -32,7 +32,7 @@ describe("SiteHeader navigation", () => {
     );
     expect(screen.getByRole("link", { name: "About" })).toHaveAttribute(
       "href",
-      "#about",
+      "/about",
     );
     expect(screen.getByRole("link", { name: "Contact" })).toHaveAttribute(
       "href",
@@ -53,7 +53,7 @@ describe("SiteHeader navigation", () => {
     );
     expect(screen.getByRole("link", { name: "About" })).toHaveAttribute(
       "href",
-      "/#about",
+      "/about",
     );
   });
 
@@ -66,6 +66,20 @@ describe("SiteHeader navigation", () => {
       "/work",
     );
     expect(screen.getByRole("link", { name: "Work" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+  });
+
+  it("marks About active and links to the About page", () => {
+    mockUsePathname.mockReturnValue("/about");
+    renderHeader();
+
+    expect(screen.getByRole("link", { name: "About" })).toHaveAttribute(
+      "href",
+      "/about",
+    );
+    expect(screen.getByRole("link", { name: "About" })).toHaveAttribute(
       "aria-current",
       "page",
     );

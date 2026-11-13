@@ -12,7 +12,7 @@ export function PageLoading({ label = "Loading portfolio" }: PageLoadingProps) {
     >
       <div className="flex flex-col items-center gap-8">
         <p className="m-0 font-mono text-xs tracking-[0.09em]">
-          ANNIE <span className="text-[var(--muted)]">SOO</span>
+          ANNIE <span className="text-[var(--muted)]">CREATES</span>
         </p>
         <span
           className="size-6 animate-spin rounded-full border border-[var(--line)] border-t-[var(--ink)] motion-reduce:animate-none"

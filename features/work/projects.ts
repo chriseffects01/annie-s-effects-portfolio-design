@@ -1,7 +1,12 @@
-import type { WorkProject } from "@/features/work/types";
+import type {
+  ImageWorkProject,
+  VideoWorkProject,
+  WorkProject,
+} from "@/features/work/types";
 
-export const workProjects: WorkProject[] = [
+const imageProjects: ImageWorkProject[] = [
   {
+    slug: "kindred-objects",
     title: "Kindred Objects",
     type: "Brand story · 2024",
     description:
@@ -10,8 +15,10 @@ export const workProjects: WorkProject[] = [
     imageAlt: "Sculptural ceramic vessels in a warm, sunlit still life",
     size: "md:col-span-7",
     format: "image",
+    orientation: "landscape",
   },
   {
+    slug: "paloma-house",
     title: "Paloma House",
     type: "Social direction · 2024",
     description:
@@ -20,8 +27,25 @@ export const workProjects: WorkProject[] = [
     imageAlt: "Quiet, sunlit interior with a curved chair and leafy branch",
     size: "md:col-span-5 md:mt-28",
     format: "image",
+    orientation: "portrait",
   },
   {
+    slug: "sonder-journal",
+    title: "Sonder Journal",
+    type: "Editorial · 2023",
+    description:
+      "An editorial visual language for stories about place and perspective, pairing collected imagery with thoughtful pacing.",
+    image: "/work/sonder-journal.svg",
+    imageAlt: "Open journal and pressed botanical details on a paper ground",
+    size: "md:col-span-7 md:mt-28",
+    format: "image",
+    orientation: "landscape",
+  },
+];
+
+const videoProjects: VideoWorkProject[] = [
+  {
+    slug: "studio-no-8",
     title: "Studio No. 8",
     type: "Campaign film · 2023",
     description:
@@ -31,14 +55,11 @@ export const workProjects: WorkProject[] = [
     size: "md:col-span-5",
     format: "video",
   },
-  {
-    title: "Sonder Journal",
-    type: "Editorial · 2023",
-    description:
-      "An editorial visual language for stories about place and perspective, pairing collected imagery with thoughtful pacing.",
-    image: "/work/sonder-journal.svg",
-    imageAlt: "Open journal and pressed botanical details on a paper ground",
-    size: "md:col-span-7 md:mt-28",
-    format: "image",
-  },
+];
+
+export const workProjects: WorkProject[] = [
+  imageProjects[0],
+  imageProjects[1],
+  videoProjects[0],
+  imageProjects[2],
 ];
