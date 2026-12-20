@@ -1,4 +1,5 @@
 import type { ContactRequestPayload } from "@/features/contact/types";
+import { contactService } from "@/features/contact/services/contact-service";
 
 function getErrorMessage(result: unknown) {
   if (typeof result === "object" && result !== null && "error" in result) {
@@ -19,14 +20,10 @@ function getErrorMessage(result: unknown) {
 export async function submitContact(
   payload: ContactRequestPayload,
 ): Promise<void> {
-  const response = await fetch("/api/contact", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
-  });
-  const result: unknown = await response.json().catch(() => null);
-
-  if (!response.ok) {
-    throw new Error(getErrorMessage(result));
+  try {
+    await contactService.submit(payload);
+  } catch (error) {
+    if (error instanceof Error && "status" in error) throw error;
+    throw new Error(getErrorMessage(error));
   }
 }

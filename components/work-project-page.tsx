@@ -8,6 +8,8 @@ import type { WorkProject } from "@/features/work/types";
 
 type WorkProjectPageProps = {
   project: WorkProject;
+  backHref?: string;
+  backLabel?: string;
 };
 
 function ProjectMedia({ project }: WorkProjectPageProps) {
@@ -59,19 +61,23 @@ function ProjectMedia({ project }: WorkProjectPageProps) {
   );
 }
 
-export function WorkProjectPage({ project }: WorkProjectPageProps) {
+export function WorkProjectPage({
+  project,
+  backHref = "/work",
+  backLabel,
+}: WorkProjectPageProps) {
   return (
     <main className="portfolio">
       <SiteHeader contactHref="/contact#contact-form" />
       <article className="px-[5vw] pb-24 pt-10 sm:pb-32 sm:pt-14">
         <div className="mx-auto max-w-[1440px]">
           <Link
-            href="/work"
-            aria-label={`Back to ${portfolioBrandName} work`}
+            href={backHref}
+            aria-label={backLabel ?? `Back to ${portfolioBrandName} work`}
             className="inline-flex items-center gap-2 text-xs text-[var(--muted)] transition-colors hover:text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--ink)]"
           >
             <ArrowLeft size={15} strokeWidth={1.4} aria-hidden="true" />
-            All work
+            {backLabel ?? "All work"}
           </Link>
 
           <header className="mt-10 grid gap-6 border-t border-[var(--line)] pt-5 md:mt-14 md:grid-cols-[1fr_2fr] md:gap-8">

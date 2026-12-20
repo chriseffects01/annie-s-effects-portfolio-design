@@ -1,4 +1,5 @@
-type WorkProjectBase = {
+export type WorkProject = {
+  id: string;
   slug: string;
   title: string;
   type: string;
@@ -6,16 +7,7 @@ type WorkProjectBase = {
   image: string;
   imageAlt: string;
   size: string;
-};
-
-export type ImageWorkProject = WorkProjectBase & {
-  format: "image";
+  format: "image" | "video";
   orientation: "landscape" | "portrait";
-};
-
-export type VideoWorkProject = WorkProjectBase & {
-  format: "video";
   videoSrc?: string;
 };
-
-export type WorkProject = ImageWorkProject | VideoWorkProject;

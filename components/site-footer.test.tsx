@@ -34,4 +34,13 @@ describe("SiteFooter on the contact page", () => {
       screen.queryByRole("link", { name: /Email|WhatsApp/ }),
     ).not.toBeInTheDocument();
   });
+
+  it("offers a discreet Admin link to the private login route", () => {
+    render(<SiteFooter />);
+    expect(screen.getByRole("link", { name: "Admin login" })).toHaveAttribute(
+      "href",
+      "/admin/login",
+    );
+    expect(screen.queryByRole("link", { name: /register|sign up/i })).not.toBeInTheDocument();
+  });
 });

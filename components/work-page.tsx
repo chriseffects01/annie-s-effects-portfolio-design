@@ -3,9 +3,11 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { workProjects } from "@/features/work/projects";
+import type { WorkProject } from "@/features/work/types";
 
-export function WorkPage() {
+type WorkPageProps = { projects: WorkProject[]; hasError?: boolean };
+
+export function WorkPage({ projects, hasError = false }: WorkPageProps) {
   return (
     <main className="portfolio">
       <SiteHeader contactHref="/contact#contact-form" />
@@ -31,7 +33,7 @@ export function WorkPage() {
           </div>
 
           <div className="grid grid-cols-1 gap-x-[3.2%] gap-y-14 md:grid-cols-12 md:gap-y-20">
-            {workProjects.map((project, index) => (
+            {projects.map((project, index) => (
               <article
                 className={project.size}
                 key={project.title}
@@ -76,6 +78,11 @@ export function WorkPage() {
               </article>
             ))}
           </div>
+          {projects.length === 0 && (
+            <p role={hasError ? "alert" : undefined} className="py-16 text-sm text-[var(--muted)]">
+              {hasError ? "Selected work is temporarily unavailable. Please try again shortly." : "New work is on its way."}
+            </p>
+          )}
         </div>
       </section>
       <SiteFooter contactHref="/contact#contact-form" />

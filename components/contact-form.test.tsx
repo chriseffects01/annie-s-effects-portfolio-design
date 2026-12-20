@@ -49,7 +49,7 @@ describe('ContactForm', () => {
     expect(fetchMock).toHaveBeenCalledOnce()
 
     await act(async () => {
-      resolveFetch?.(new Response(JSON.stringify({ ok: true }), {
+      resolveFetch?.(new Response(JSON.stringify({ success: true, data: { message: 'Thank you for reaching out.' } }), {
         status: 201,
         headers: { 'Content-Type': 'application/json' },
       }))
@@ -57,7 +57,7 @@ describe('ContactForm', () => {
 
     expect(await screen.findByRole('status')).toHaveTextContent('Your message has been received')
     expect(screen.getByLabelText(/^Full name/)).toHaveValue('')
-    expect(fetchMock).toHaveBeenCalledWith('/api/contact', expect.objectContaining({
+    expect(fetchMock).toHaveBeenCalledWith('/api/backend/api/contact', expect.objectContaining({
       method: 'POST',
       body: expect.stringContaining('"name":"Alex Morgan"'),
     }))
@@ -80,7 +80,7 @@ describe('ContactForm', () => {
   it('displays the server error without claiming the message was sent', async () => {
     const user = userEvent.setup()
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(JSON.stringify({
-      ok: false,
+      success: false,
       error: { code: 'PERSISTENCE_NOT_CONFIGURED', message: 'Message storage is not configured yet.' },
     }), {
       status: 503,

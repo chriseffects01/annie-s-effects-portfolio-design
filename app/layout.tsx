@@ -10,6 +10,9 @@ import "@/styles/portfolio-content.css";
 import "@/styles/portfolio-responsive.css";
 import "@/styles/circular-link.css";
 import "@/styles/animated-links.css";
+import "@/styles/admin.css";
+import "@/styles/admin-projects.css";
+import "@/styles/admin-media.css";
 
 export const metadata: Metadata = {
   title: `${portfolioBrandName} — Creative Studio`,
@@ -30,7 +33,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth">
       <head>
         {/* This tiny parser-blocking script prevents a default-canvas frame before hydration. */}
         <script

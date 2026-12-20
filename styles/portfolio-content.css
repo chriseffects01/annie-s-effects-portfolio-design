@@ -58,6 +58,12 @@
   filter: saturate(0.72);
   display: block;
 }
+@media (max-width: 640px) {
+  .hero-image {
+    height: min(120vw, 560px);
+    object-position: 55% center;
+  }
+}
 .hero-image-caption {
   position: absolute;
   bottom: 18px;
@@ -258,4 +264,18 @@
 }
 .footer-nav a:hover {
   opacity: 0.65;
+}
+.footer-admin-link {
+  color: var(--footer-muted);
+  text-transform: none;
+  letter-spacing: 0;
+  transition: color 0.2s;
+}
+.footer-admin-link:hover,
+.footer-admin-link:focus-visible {
+  color: var(--paper);
+}
+.footer-admin-link:focus-visible {
+  outline: 1px solid var(--footer-muted);
+  outline-offset: 4px;
 }

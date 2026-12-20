@@ -51,6 +51,13 @@ export function SiteFooter({
             </a>
           </div>
         )}
+        <Link
+          className="footer-admin-link"
+          href="/admin/login"
+          aria-label="Admin login"
+        >
+          Admin
+        </Link>
         <span>Available for select projects</span>
       </div>
     </footer>

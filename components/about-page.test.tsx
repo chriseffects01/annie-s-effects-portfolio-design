@@ -49,6 +49,22 @@ describe("About page", () => {
     );
   });
 
+  it("uses exactly the two supplied portrait images on the About page", () => {
+    render(
+      <ThemeProvider>
+        <AboutPage />
+      </ThemeProvider>,
+    );
+
+    const images = screen.getAllByRole("img");
+    expect(images).toHaveLength(2);
+    const sources = images.map((image) =>
+      decodeURIComponent(image.getAttribute("src") ?? ""),
+    );
+    expect(sources[0]).toContain("/images/Hero_image.jpg");
+    expect(sources[1]).toContain("/images/About_image.jpg");
+  });
+
   it("places the confirmed work experience second and continues section numbering", () => {
     render(
       <ThemeProvider>
@@ -146,5 +162,41 @@ describe("About page", () => {
     expect(
       screen.getAllByRole("heading", { name: /Have a story/ }),
     ).toHaveLength(1);
+  });
+
+  it("plays the independently featured Behind-the-Scenes video without autoplay", () => {
+    const { container } = render(
+      <ThemeProvider>
+        <AboutPage
+          featuredVideo={{
+            secureUrl: "https://res.cloudinary.com/example/video/upload/featured.mp4",
+            format: "mp4",
+            durationSeconds: 30,
+          }}
+        />
+      </ThemeProvider>,
+    );
+
+    const video = container.querySelector("video");
+    expect(video).toHaveAttribute("controls");
+    expect(video).toHaveAttribute("playsinline");
+    expect(video).toHaveAttribute("preload", "metadata");
+    expect(video).not.toHaveAttribute("autoplay");
+    expect(video?.querySelector("source")).toHaveAttribute(
+      "src",
+      "https://res.cloudinary.com/example/video/upload/featured.mp4",
+    );
+  });
+
+  it("keeps the About page and shows an unavailable state when featured video retrieval fails", () => {
+    render(
+      <ThemeProvider>
+        <AboutPage featuredVideoUnavailable />
+      </ThemeProvider>,
+    );
+
+    expect(screen.getByRole("heading", { name: "Creative specialties" })).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent("Video temporarily unavailable");
+    expect(screen.getByRole("group", { name: "Behind-the-scenes video placeholder" })).toBeInTheDocument();
   });
 });

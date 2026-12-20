@@ -12,7 +12,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { AboutWorkExperience } from "@/components/about-work-experience";
 import { aboutContent } from "@/features/about/content";
-import { workProjects } from "@/features/work/projects";
+import type { PublicFeaturedVideo } from "@/features/about/services/behind-scenes-video-service";
 
 const serviceIcons = {
   camera: Camera,
@@ -21,13 +21,13 @@ const serviceIcons = {
   video: Clapperboard,
 } as const;
 
-const visualProjects = workProjects.filter(
-  (project) => project.format === "image",
-);
-
-export function AboutPage() {
-  const heroArtwork = visualProjects[0];
-
+export function AboutPage({
+  featuredVideo = null,
+  featuredVideoUnavailable = false,
+}: {
+  featuredVideo?: PublicFeaturedVideo | null;
+  featuredVideoUnavailable?: boolean;
+}) {
   return (
     <main className="portfolio">
       <SiteHeader contactHref="/contact#contact-form" />
@@ -65,27 +65,25 @@ export function AboutPage() {
             </Link>
           </div>
 
-          {heroArtwork && (
-            <figure className="relative ml-auto w-full max-w-[510px]">
-              <div className="relative aspect-[4/5] overflow-hidden bg-[var(--warm)]">
-                <Image
-                  src={heroArtwork.image}
-                  alt={heroArtwork.imageAlt}
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 90vw, 45vw"
-                  className="object-cover"
-                />
-                <span className="absolute left-4 top-4 font-[family-name:var(--mono)] text-[10px] uppercase tracking-[0.08em] text-white">
-                  Visual notes · 01
-                </span>
-              </div>
-              <figcaption className="mt-3 flex justify-between gap-4 text-[10px] text-[var(--muted)]">
-                <span>A study in form and everyday detail</span>
-                <span>Creative practice</span>
-              </figcaption>
-            </figure>
-          )}
+          <figure className="relative ml-auto w-full max-w-[510px]">
+            <div className="relative aspect-[4/5] overflow-hidden bg-[var(--warm)]">
+              <Image
+                src="/images/Hero_image.jpg"
+                alt="Annie in a blue outfit with braided hair"
+                fill
+                priority
+                sizes="(max-width: 1024px) 90vw, 45vw"
+                className="object-cover"
+              />
+              <span className="absolute left-4 top-4 font-[family-name:var(--mono)] text-[10px] uppercase tracking-[0.08em] text-white">
+                Annie · Creative practice
+              </span>
+            </div>
+            <figcaption className="mt-3 flex justify-between gap-4 text-[10px] text-[var(--muted)]">
+              <span>Content, considered</span>
+              <span>Creative practice</span>
+            </figcaption>
+          </figure>
         </div>
       </section>
 
@@ -109,21 +107,17 @@ export function AboutPage() {
                 {paragraph}
               </p>
             ))}
-            <div className="grid grid-cols-2 gap-3 pt-5 sm:gap-5">
-              {visualProjects.slice(1).map((project) => (
-                <figure className="m-0" key={project.slug}>
-                  <div className="relative aspect-[4/3] overflow-hidden bg-[var(--paper)]">
-                    <Image
-                      src={project.image}
-                      alt={project.imageAlt}
-                      fill
-                      sizes="(max-width: 640px) 42vw, 300px"
-                      className="object-cover"
-                    />
-                  </div>
-                </figure>
-              ))}
-            </div>
+            <figure className="m-0 max-w-[360px] pt-5">
+              <div className="relative aspect-[4/5] overflow-hidden bg-[var(--paper)]">
+                <Image
+                  src="/images/About_image.jpg"
+                  alt="Annie smiling in a light-blue patterned outfit"
+                  fill
+                  sizes="(max-width: 640px) 85vw, 360px"
+                  className="object-cover"
+                />
+              </div>
+            </figure>
           </div>
         </div>
       </section>
@@ -213,28 +207,48 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* Keep this as an honest placeholder until behind-the-scenes footage exists. */}
       <section className="px-[5vw] py-20 sm:py-28">
         <div className="mx-auto grid max-w-[1440px] items-center gap-10 md:grid-cols-[1.2fr_0.8fr] md:gap-16">
           <div
             className="relative flex aspect-video flex-col items-center justify-center overflow-hidden border border-[var(--line)] bg-[var(--warm)] px-6 text-center"
-            role="group"
-            aria-label="Behind-the-scenes video placeholder"
+            role={featuredVideo ? undefined : "group"}
+            aria-label={featuredVideo ? undefined : "Behind-the-scenes video placeholder"}
           >
-            <span className="absolute -left-12 -top-20 size-64 rounded-full border border-[var(--line)]" />
-            <span className="absolute -right-20 -bottom-36 size-80 rounded-full border border-[var(--line)]" />
-            <Video
-              size={32}
-              strokeWidth={1.2}
-              className="mb-5 text-[var(--muted)]"
-              aria-hidden="true"
-            />
-            <span className="mb-2 font-[family-name:var(--mono)] text-[10px] uppercase tracking-[0.12em]">
-              {aboutContent.behindTheScenes.placeholderLabel}
-            </span>
-            <span className="border border-[var(--line)] px-3 py-1 font-[family-name:var(--mono)] text-[9px] tracking-[0.1em] text-[var(--muted)]">
-              {aboutContent.behindTheScenes.status}
-            </span>
+            {featuredVideo ? (
+              <video
+                className="h-full w-full object-contain"
+                controls
+                controlsList="nodownload"
+                playsInline
+                preload="metadata"
+                aria-label="Behind-the-scenes featured video"
+              >
+                <source src={featuredVideo.secureUrl} />
+                Your browser does not support video playback.
+              </video>
+            ) : (
+              <>
+                <span className="absolute -left-12 -top-20 size-64 rounded-full border border-[var(--line)]" />
+                <span className="absolute -right-20 -bottom-36 size-80 rounded-full border border-[var(--line)]" />
+                <Video
+                  size={32}
+                  strokeWidth={1.2}
+                  className="mb-5 text-[var(--muted)]"
+                  aria-hidden="true"
+                />
+                <span className="mb-2 font-[family-name:var(--mono)] text-[10px] uppercase tracking-[0.12em]">
+                  {aboutContent.behindTheScenes.placeholderLabel}
+                </span>
+                <span
+                  className="border border-[var(--line)] px-3 py-1 font-[family-name:var(--mono)] text-[9px] tracking-[0.1em] text-[var(--muted)]"
+                  role={featuredVideoUnavailable ? "status" : undefined}
+                >
+                  {featuredVideoUnavailable
+                    ? "Video temporarily unavailable."
+                    : aboutContent.behindTheScenes.status}
+                </span>
+              </>
+            )}
           </div>
           <div>
             <p className="mb-4 font-[family-name:var(--mono)] text-[10px] uppercase tracking-[0.08em] text-[var(--muted)]">
