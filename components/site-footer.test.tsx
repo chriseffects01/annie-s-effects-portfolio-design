@@ -3,6 +3,14 @@ import { describe, expect, it } from "vitest";
 import { SiteFooter } from "./site-footer";
 
 describe("SiteFooter on the contact page", () => {
+  it("renders the current year dynamically", () => {
+    render(<SiteFooter />);
+
+    expect(
+      screen.getByText(`© ${new Date().getFullYear()} Annie Creates`),
+    ).toBeInTheDocument();
+  });
+
   it("keeps its existing default section number and supports page-specific sequences", () => {
     const { rerender } = render(<SiteFooter />);
 

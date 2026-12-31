@@ -29,19 +29,19 @@ describe("work pages", () => {
     mockUsePathname.mockReturnValue("/");
   });
 
-  it("places the Explore All Work lane immediately after the four homepage cards", () => {
+  it("shows three homepage cards and preserves the Explore All Work link", () => {
     const { container } = renderWithTheme(<PortfolioHome projects={projects} />);
     const projectGrid = container.querySelector(".project-grid");
     const cta = screen.getByRole("link", {
       name: /Explore All Work.*A closer look at the stories, visuals, and ideas brought to life/i,
     });
 
-    expect(projectGrid?.children).toHaveLength(4);
+    expect(projectGrid?.children).toHaveLength(3);
     expect(
       Array.from(projectGrid?.querySelectorAll("a") ?? []).map((link) =>
         link.getAttribute("href"),
       ),
-    ).toEqual(projects.map((project) => `/work/${project.slug}`));
+    ).toEqual(projects.slice(0, 3).map((project) => `/work/${project.slug}`));
     expect(projectGrid?.nextElementSibling).toBe(cta);
     expect(cta).toHaveAttribute("href", "/work");
     expect(cta.querySelector(".circle-link")).toBeInTheDocument();
@@ -111,6 +111,7 @@ describe("work pages", () => {
     const projectLinks = screen.getAllByRole("link", {
       name: /^View .+ project$/,
     });
+    expect(projectLinks).toHaveLength(projects.length);
     const slugs = projectLinks.map((link) =>
       link.getAttribute("href")?.replace("/work/", ""),
     );

@@ -76,7 +76,7 @@ export function PortfolioHome({
           <p>A small selection of recent things made with good people.</p>
         </div>
         <div className="project-grid">
-          {projects.slice(0, 4).map((project, index) => (
+          {projects.slice(0, 3).map((project, index) => (
             <Link
               href={`/work/${project.slug}`}
               className={`project-card ${project.size}`}

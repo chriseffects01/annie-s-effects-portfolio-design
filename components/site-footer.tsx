@@ -35,7 +35,7 @@ export function SiteFooter({
         )}
       </div>
       <div className="footer-bottom">
-        <span>© 2024 Annie Creates</span>
+        <span>© {new Date().getFullYear()} Annie Creates</span>
         {contactPage ? (
           <nav className="footer-nav" aria-label="Footer navigation">
             <Link href="/work">Work</Link>
